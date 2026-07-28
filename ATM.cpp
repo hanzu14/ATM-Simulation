@@ -17,7 +17,7 @@ void SaveAccounts() {
     ofstream fout("Accounts.txt");
     if (!fout) return;
     for (int i = 0; i < Acount; i++) {
-        fout << accounts[i].accountNumber << "\t" << accounts[i].pin << "\t" << accounts[i].balance << endl;
+        fout << accounts[i].accountNumber << "\t \t" << accounts[i].pin << "\t \t " << accounts[i].balance << endl;
     }
     fout.close();
 }
@@ -35,7 +35,7 @@ void LoadAccounts() {
 }
 
 void CreateAccount() {
-    cout << "\n- Create Account -" << endl;
+    cout << "\n--- Create Account ---" << endl;
     cout << "Enter Account Number :";
     string accNum;
     cin >> accNum;
@@ -51,7 +51,13 @@ void CreateAccount() {
     cout << "Enter 4-digit PIN :";
     cin >> accounts[Acount].pin;
     cout << "Enter Initial Deposit Amount :";
-    cin >> accounts[Acount].balance;
+
+    if (!(cin >> accounts[Acount].balance)) {
+        cin.clear();
+        cin.ignore(10000, '\n');
+        cout << "Invalid Input! Please enter a valid number." << endl;
+        return;
+    }
 
     if (accounts[Acount].balance < 0) {
         cout << "Invalid amount. Initial deposit cannot be negative." << endl;
@@ -72,7 +78,13 @@ void CheckBalance(int loggedInIndex) {
 void DepositMoney(int loggedInIndex) {
     double amount;
     cout << "\nEnter Amount to Deposit :";
-    cin >> amount;
+
+    if (!(cin >> amount)) {
+        cin.clear();
+        cin.ignore(10000, '\n');
+        cout << "Invalid input. Please enter a valid number." << endl;
+        return;
+    }
 
     if (amount <= 0) {
         cout << "Invalid deposit amount." << endl;
@@ -87,7 +99,13 @@ void DepositMoney(int loggedInIndex) {
 void WithdrawMoney(int loggedInIndex) {
     double amount;
     cout << "\nEnter Amount to Withdraw :";
-    cin >> amount;
+
+    if (!(cin >> amount)) {
+        cin.clear();
+        cin.ignore(10000, '\n');
+        cout << "Invalid input. Please enter a valid number." << endl;
+        return;
+    }
 
     if (amount <= 0) {
         cout << "Invalid withdrawal amount." << endl;
@@ -117,7 +135,12 @@ void TransferMoney(int loggedInIndex) {
     }
 
     cout << "Enter Amount to Transfer :";
-    cin >> amount;
+    if (!(cin >> amount)) {
+        cin.clear();
+        cin.ignore(10000, '\n');
+        cout << "Invalid input. Please enter a valid number." << endl;
+        return;
+    }
 
     if (amount <= 0) {
         cout << "Invalid transfer amount." << endl;
@@ -154,9 +177,9 @@ int main() {
 
     int mainChoice;
     do {
-        cout << "\n ----------------------------------------" << endl;
-        cout << "           SMART ATM SYSTEM             " << endl;
-        cout << "-------------------------------------------" << endl;
+        cout << "\n========================================" << endl;
+        cout << "            SMART ATM SYSTEM             " << endl;
+        cout << "========================================" << endl;
         cout << "1.\t Create Account" << endl;
         cout << "2.\t Login" << endl;
         cout << "0.\t Exit" << endl;
@@ -193,9 +216,9 @@ int main() {
                     cout << "Login Successful!" << endl;
                     int atmChoice;
                     do {
-                        cout << "\n----------------------------------------" << endl;
-                        cout << "               ATM MENU                 " << endl;
-                        cout << "-----------------------------------------" << endl;
+                        cout << "\n========================================" << endl;
+                        cout << "                ATM MENU                 " << endl;
+                        cout << "========================================" << endl;
                         cout << "1.\t Check Balance" << endl;
                         cout << "2.\t Deposit Money" << endl;
                         cout << "3.\t Withdraw Money" << endl;
