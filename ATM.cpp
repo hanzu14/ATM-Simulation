@@ -17,7 +17,7 @@ void SaveAccounts() {
     ofstream fout("Accounts.txt");
     if (!fout) return;
     for (int i = 0; i < Acount; i++) {
-        fout << accounts[i].accountNumber << "\t \t" << accounts[i].pin << "\t \t " << accounts[i].balance << endl;
+        fout << accounts[i].accountNumber << "\t" << accounts[i].pin << "\t" << accounts[i].balance << endl;
     }
     fout.close();
 }
@@ -35,7 +35,7 @@ void LoadAccounts() {
 }
 
 void CreateAccount() {
-    cout << "\n--- Create Account ---" << endl;
+    cout << "\n- Create Account -" << endl;
     cout << "Enter Account Number :";
     string accNum;
     cin >> accNum;
@@ -51,13 +51,7 @@ void CreateAccount() {
     cout << "Enter 4-digit PIN :";
     cin >> accounts[Acount].pin;
     cout << "Enter Initial Deposit Amount :";
-
-    if (!(cin >> accounts[Acount].balance)) {
-        cin.clear();
-        cin.ignore(10000, '\n');
-        cout << "Invalid Input! Please enter a valid number." << endl;
-        return;
-    }
+    cin >> accounts[Acount].balance;
 
     if (accounts[Acount].balance < 0) {
         cout << "Invalid amount. Initial deposit cannot be negative." << endl;
@@ -78,13 +72,7 @@ void CheckBalance(int loggedInIndex) {
 void DepositMoney(int loggedInIndex) {
     double amount;
     cout << "\nEnter Amount to Deposit :";
-
-    if (!(cin >> amount)) {
-        cin.clear();
-        cin.ignore(10000, '\n');
-        cout << "Invalid input. Please enter a valid number." << endl;
-        return;
-    }
+    cin >> amount;
 
     if (amount <= 0) {
         cout << "Invalid deposit amount." << endl;
@@ -99,13 +87,7 @@ void DepositMoney(int loggedInIndex) {
 void WithdrawMoney(int loggedInIndex) {
     double amount;
     cout << "\nEnter Amount to Withdraw :";
-
-    if (!(cin >> amount)) {
-        cin.clear();
-        cin.ignore(10000, '\n');
-        cout << "Invalid input. Please enter a valid number." << endl;
-        return;
-    }
+    cin >> amount;
 
     if (amount <= 0) {
         cout << "Invalid withdrawal amount." << endl;
@@ -135,12 +117,7 @@ void TransferMoney(int loggedInIndex) {
     }
 
     cout << "Enter Amount to Transfer :";
-    if (!(cin >> amount)) {
-        cin.clear();
-        cin.ignore(10000, '\n');
-        cout << "Invalid input. Please enter a valid number." << endl;
-        return;
-    }
+    cin >> amount;
 
     if (amount <= 0) {
         cout << "Invalid transfer amount." << endl;
@@ -172,14 +149,33 @@ void TransferMoney(int loggedInIndex) {
     cout << "Successfully transferred " << amount << " to account " << receiverAccNum << "!" << endl;
 }
 
+void DeleteAccount(int &loggedInIndex, bool &isDeleted) {
+    char confirm;
+    cout << "\nAre you sure you want to delete your account? (y/n): ";
+    cin >> confirm;
+
+    if (confirm == 'y' || confirm == 'Y') {
+        for (int i = loggedInIndex; i < Acount - 1; i++) {
+            accounts[i] = accounts[i + 1];
+        }
+        Acount--;
+        SaveAccounts();
+        cout << "Account successfully deleted permanently!" << endl;
+        isDeleted = true;
+    } else {
+        cout << "Account deletion cancelled." << endl;
+        isDeleted = false;
+    }
+}
+
 int main() {
     LoadAccounts();
 
     int mainChoice;
     do {
-        cout << "\n========================================" << endl;
-        cout << "            SMART ATM SYSTEM             " << endl;
-        cout << "========================================" << endl;
+        cout << "\n ----------------------------------------" << endl;
+        cout << "           SMART ATM SYSTEM             " << endl;
+        cout << "-------------------------------------------" << endl;
         cout << "1.\t Create Account" << endl;
         cout << "2.\t Login" << endl;
         cout << "0.\t Exit" << endl;
@@ -215,14 +211,16 @@ int main() {
                 if (loggedInIndex != -1) {
                     cout << "Login Successful!" << endl;
                     int atmChoice;
+                    bool accountDeleted = false;
                     do {
-                        cout << "\n========================================" << endl;
-                        cout << "                ATM MENU                 " << endl;
-                        cout << "========================================" << endl;
+                        cout << "\n----------------------------------------" << endl;
+                        cout << "               ATM MENU                 " << endl;
+                        cout << "-----------------------------------------" << endl;
                         cout << "1.\t Check Balance" << endl;
                         cout << "2.\t Deposit Money" << endl;
                         cout << "3.\t Withdraw Money" << endl;
                         cout << "4.\t Transfer Money" << endl;
+                        cout << "5.\t Delete Account" << endl;
                         cout << "0.\t Logout" << endl;
                         cout << "Enter your choice :";
 
@@ -245,6 +243,12 @@ int main() {
                                 break;
                             case 4:
                                 TransferMoney(loggedInIndex);
+                                break;
+                            case 5:
+                                DeleteAccount(loggedInIndex, accountDeleted);
+                                if (accountDeleted) {
+                                    atmChoice = 0;
+                                }
                                 break;
                             case 0:
                                 cout << "System Logout." << endl;
