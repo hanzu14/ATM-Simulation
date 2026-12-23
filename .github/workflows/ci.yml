@@ -1,0 +1,23 @@
+name: C++ Build and Smoke Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile with warnings
+        run: g++ -std=c++17 -Wall -Wextra -pedantic ATM.cpp -o atm
+      - name: Run account creation and balance smoke test
+        run: |
+          printf '1\n10001\n1234\n100\n2\n10001\n1234\n1\n0\n0\n' | ./atm > atm-test-output.txt
+          grep -q 'Account Add Successfully' atm-test-output.txt
+          grep -q 'Login Successful' atm-test-output.txt
+          grep -q 'Current Balance: 100' atm-test-output.txt
+          rm -f Accounts.txt
