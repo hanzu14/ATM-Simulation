@@ -26,15 +26,21 @@ void LoadAccounts() {
     ifstream fin("Accounts.txt");
     if (!fin) return;
     Acount = 0;
-    while (fin >> accounts[Acount].accountNumber) {
-        fin >> accounts[Acount].pin;
-        fin >> accounts[Acount].balance;
+    while (Acount < 200 && fin >> accounts[Acount].accountNumber) {
+        if (!(fin >> accounts[Acount].pin >> accounts[Acount].balance)) {
+            break;
+        }
         Acount++;
     }
     fin.close();
 }
 
 void CreateAccount() {
+    if (Acount >= 200) {
+        cout << "Maximum account limit reached. Cannot create more accounts." << endl;
+        return;
+    }
+
     cout << "\n- Create Account -" << endl;
     cout << "Enter Account Number :";
     string accNum;
