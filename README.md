@@ -52,3 +52,7 @@ The program reads and writes account records in a local file named `Accounts.txt
 ## Project Status
 
 Educational C++ project. Features and code may be improved as I continue learning software development.
+
+## Local Data and Git
+
+`Accounts.txt` is generated or updated locally by the program and is excluded through `.gitignore`. Keep it on your own computer; do not commit real or sample account records to the public repository.
